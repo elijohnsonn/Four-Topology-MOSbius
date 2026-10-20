@@ -1,0 +1,92 @@
+** sch_path: /foss/designs/libs/verification/start_up_cir/5t/2x.sch
+**.subckt 2x
+V3 SCAN_IN GND PWL(0 0 0.1999m 0 0.2m 3.3 0.24999m 3.3 0.25m 0)
+V1 VDD GND 3.3
+IBIAS VDD net1 100u
+V7 INP_5T GND 1.65
+R2 net2 INN_5T 100k m=1
+V6 INN_5T GND dc 1.65 ac 0 sin(1.65 10m 500 1m)
+R1 net3 net2 500k m=1
+V8 PROG_ENA GND 3.3
+V9 net4 GND PULSE(0 3.3 0 1n 1n 0.025m 0.05m)
+x3 !CLK_ENA VDD CLK net4 GND CLK_ENA transmission_gate
+V10 !CLK_ENA GND PWL(0 0 0.42501m 0 0.42502m 3.3)
+V11 CLK_ENA GND PWL(0 3.3 0.42501m 3.3 0.42502m 0)
+x4 CLK_ENA VDD CLK GND GND !CLK_ENA transmission_gate
+x1 CLK net6 SCAN_IN GND VDD net7 net8 net3 net1 net9 INP_5T net2 net10 net11 net12 net13 net14 PROG_ENA DUT
+CLOAD1 OUT_5T GND 120p m=1
+V2 net5 GND 1.65
+x2 CLK_ENA VDD !CLK_ENA net3 OUT_5T net5 start_up_cir
+**** begin user architecture code
+
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+
+
+.include /foss/designs/libs/pex/DUT.spice
+.control
+tran 1u 5m
+
+set color0 = white
+set color1 = black
+plot v(out_5T) v(inn_5T)
+wrdata /foss/designs/libs/verification/start_up_cir/5t/2x.csv v(out_5T) v(inn_5T)
+
+meas tran vout_pp pp v(out_5T) from=2m to=5m
+meas tran vin_pp pp v(inn_5T) from=2m to=5m
+let gain = vout_pp / vin_pp
+print gain
+
+meas tran vout_dc avg v(out_5T) from=2m to=5m
+meas tran vin_dc avg v(inn_5T) from=2m to=5m
+let dc_offset = vout_dc - vin_dc
+let input_offset = dc_offset / 6
+print vout_dc vin_dc dc_offset input_offset
+
+let ideal_gain = 5
+let gain_error_pct = (ideal_gain - gain) / ideal_gain * 100
+print gain_error_pct
+
+meas tran idd avg i(v1) from=2m to=5m
+let power = abs(idd) * 3.3
+print idd power
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  libs/core_digital/schem/transmission_gate.sym # of pins=6
+** sym_path: /foss/designs/libs/core_digital/schem/transmission_gate.sym
+** sch_path: /foss/designs/libs/core_digital/schem/transmission_gate.sch
+.subckt transmission_gate ena_bar VDD out in VSS ena
+*.ipin in
+*.ipin ena_bar
+*.ipin ena
+*.ipin VSS
+*.ipin VDD
+*.opin out
+XM1 in ena_bar out VDD pfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM2 in ena out VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  libs/core_amps/start_up_cir/start_up_cir.sym # of pins=6
+** sym_path: /foss/designs/libs/core_amps/start_up_cir/start_up_cir.sym
+** sch_path: /foss/designs/libs/core_amps/start_up_cir/start_up_cir.sch
+.subckt start_up_cir CLK_ENA VDD !CLK_ENA IN OUT VDC
+*.ipin IN
+*.opin OUT
+*.ipin VDC
+*.ipin VDD
+*.ipin CLK_ENA
+*.ipin !CLK_ENA
+x2 !CLK_ENA VDD OUT VDC GND CLK_ENA transmission_gate
+x5 CLK_ENA VDD OUT IN GND !CLK_ENA transmission_gate
+.ends
+
+.GLOBAL GND
+.end
