@@ -1,50 +1,50 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 04/12/2026 15:49
+* Extracted by KLayout with GF180MCU LVS runset on : 05/12/2026 17:22
 
 .SUBCKT DUT VSS INP_TELESCOPIC INP_FOLDED OUT_TELESCOPIC VDD OUT_FOLDED INP_5T
 + INN_TELESCOPIC INN_FOLDED INN_5T PROG_ENA SCAN_IN CLK IBIAS IN_CS SCAN_OUT
 + OUT_CS OUT_5T
 X$2 INP_TELESCOPIC VSS \$41 VDD io_secondary_5p0
-X$4 \$276 \$281 VSS VDD \$101 \$248 \$247 \$8 \$41 \$183
+X$4 \$249 \$277 VSS VDD \$104 \$244 \$243 \$8 \$41 \$179
 + programmable_telescopic_cascode
-X$5 VDD VSS \$101 \$246 \$234 \$244 \$245 \$13 \$71 \$203
+X$5 VDD VSS \$104 \$242 \$230 \$240 \$241 \$13 \$72 \$199
 + programmable_folded_cascode
-X$7 \$333 \$195 VSS \$192 \$110 \$191 \$331 \$194 VDD \$101 programmable_5tOTA
-X$8 \$303 \$282 \$118 \$101 \$304 \$306 VDD VSS \$402 programmable_common_source
-X$9 CLK \$192 \$304 SCAN_IN SCAN_OUT VDD VSS \$306 \$282 \$303 \$333 \$195
-+ \$331 \$276 \$248 \$247 \$281 \$234 \$246 \$245 \$244 scan_chain
-X$63 INP_FOLDED VSS \$71 VDD io_secondary_5p0
-X$64 INN_TELESCOPIC VSS \$183 VDD io_secondary_5p0
-X$65 INP_5T VSS \$110 VDD io_secondary_5p0
-X$66 INN_5T VSS \$191 VDD io_secondary_5p0
-X$67 IBIAS VSS \$101 VDD io_secondary_5p0
-X$68 INN_FOLDED VSS \$203 VDD io_secondary_5p0
-X$69 IN_CS VSS \$118 VDD io_secondary_5p0
-X$73 VDD VSS VSS \$246 PROG_ENA \$280 transmission_gate
-X$74 VDD VSS VSS \$247 PROG_ENA \$280 transmission_gate
-X$75 VDD VSS VSS \$248 PROG_ENA \$280 transmission_gate
-X$76 VDD VSS VSS \$192 PROG_ENA \$280 transmission_gate
-X$77 VDD VSS VSS \$195 PROG_ENA \$280 transmission_gate
-X$78 VDD VSS VSS \$304 PROG_ENA \$280 transmission_gate
-X$79 VDD VSS VSS \$306 PROG_ENA \$280 transmission_gate
-X$80 VDD VSS VSS \$245 PROG_ENA \$280 transmission_gate
+X$7 \$329 \$191 VSS VDD \$190 \$114 \$187 \$327 \$188 \$104 programmable_5tOTA
+X$8 \$299 \$278 \$143 \$104 \$300 \$302 VDD VSS \$399 programmable_common_source
+X$9 CLK \$190 \$300 SCAN_IN SCAN_OUT VDD VSS \$302 \$278 \$299 \$329 \$191
++ \$327 \$249 \$244 \$243 \$277 \$230 \$242 \$241 \$240 scan_chain
+X$63 INP_FOLDED VSS \$72 VDD io_secondary_5p0
+X$64 INN_TELESCOPIC VSS \$179 VDD io_secondary_5p0
+X$65 INP_5T VSS \$114 VDD io_secondary_5p0
+X$66 INN_5T VSS \$187 VDD io_secondary_5p0
+X$67 IBIAS VSS \$104 VDD io_secondary_5p0
+X$68 INN_FOLDED VSS \$199 VDD io_secondary_5p0
+X$69 IN_CS VSS \$143 VDD io_secondary_5p0
+X$73 VDD VSS VSS \$242 PROG_ENA \$276 transmission_gate
+X$74 VDD VSS VSS \$243 PROG_ENA \$276 transmission_gate
+X$75 VDD VSS VSS \$244 PROG_ENA \$276 transmission_gate
+X$76 VDD VSS VSS \$190 PROG_ENA \$276 transmission_gate
+X$77 VDD VSS VSS \$191 PROG_ENA \$276 transmission_gate
+X$78 VDD VSS VSS \$300 PROG_ENA \$276 transmission_gate
+X$79 VDD VSS VSS \$302 PROG_ENA \$276 transmission_gate
+X$80 VDD VSS VSS \$241 PROG_ENA \$276 transmission_gate
 C$1 VDD VSS 8.932e-11 cap_nmos_03v3_b A=20300P P=4150U
-M$54 VSS \$101 \$101 VSS nfet_03v3 L=1U W=27.1U AS=16.531P AD=16.531P PS=55.42U
+M$54 VSS \$104 \$104 VSS nfet_03v3 L=1U W=27.1U AS=16.531P AD=16.531P PS=55.42U
 + PD=55.42U
 D$55 VSS \$13 diode_nd2ps_06v0 A=400P P=160U
 D$59 VSS \$8 diode_nd2ps_06v0 A=400P P=160U
-D$63 VSS \$194 diode_nd2ps_06v0 A=400P P=160U
-D$67 VSS \$402 diode_nd2ps_06v0 A=400P P=160U
+D$63 VSS \$188 diode_nd2ps_06v0 A=400P P=160U
+D$67 VSS \$399 diode_nd2ps_06v0 A=400P P=160U
 D$71 \$13 VDD diode_pd2nw_06v0 A=400P P=160U
 D$75 \$8 VDD diode_pd2nw_06v0 A=400P P=160U
-D$79 \$194 VDD diode_pd2nw_06v0 A=400P P=160U
-D$83 \$402 VDD diode_pd2nw_06v0 A=400P P=160U
+D$79 \$188 VDD diode_pd2nw_06v0 A=400P P=160U
+D$83 \$399 VDD diode_pd2nw_06v0 A=400P P=160U
 R$87 \$13 OUT_FOLDED VSS 87.5 ppolyf_u L=10U W=40U
 R$88 \$8 OUT_TELESCOPIC VSS 87.5 ppolyf_u L=10U W=40U
-R$89 \$194 OUT_5T VSS 87.5 ppolyf_u L=10U W=40U
-R$90 \$402 OUT_CS VSS 87.5 ppolyf_u L=10U W=40U
-M$91 VDD PROG_ENA \$280 VDD pfet_03v3 L=0.28U W=0.84U AS=0.5506P AD=0.5506P
+R$89 \$188 OUT_5T VSS 87.5 ppolyf_u L=10U W=40U
+R$90 \$399 OUT_CS VSS 87.5 ppolyf_u L=10U W=40U
+M$91 VDD PROG_ENA \$276 VDD pfet_03v3 L=0.28U W=0.84U AS=0.5506P AD=0.5506P
 + PS=3U PD=3U
-M$92 VSS PROG_ENA \$280 VSS nfet_03v3 L=0.28U W=0.42U AS=0.2646P AD=0.2646P
+M$92 VSS PROG_ENA \$276 VSS nfet_03v3 L=0.28U W=0.42U AS=0.2646P AD=0.2646P
 + PS=2.1U PD=2.1U
 .ENDS DUT
 
@@ -322,18 +322,18 @@ M$170 \$19 \$I118 \$14 VDD pfet_03v3 L=0.5U W=235U AS=152.75P AD=152.75P
 + PS=476.5U PD=476.5U
 .ENDS programmable_telescopic_cascode
 
-.SUBCKT programmable_5tOTA ena_bar<1> ena<1> VSS ena<0> vin+ vin\x2d ena_bar<0>
-+ VOUT VDD V_bias
+.SUBCKT programmable_5tOTA ena_bar<1> ena<1> VSS VDD ena<0> vin+ vin\x2d
++ ena_bar<0> VOUT V_bias
 X$16 VDD VSS V_bias \$I35 ena_bar<1> ena<1> transmission_gate
 X$18 VDD VSS V_bias \$I36 ena_bar<0> ena<0> transmission_gate
 X$29 VDD VSS vin+ \$I39 ena_bar<1> ena<1> transmission_gate
 X$31 VDD VSS vin+ \$I41 ena_bar<0> ena<0> transmission_gate
 X$42 VDD VSS vin\x2d \$I44 ena_bar<1> ena<1> transmission_gate
 X$44 VDD VSS vin\x2d \$I46 ena_bar<0> ena<0> transmission_gate
-X$48 VDD VSS \$9 \$I49 ena_bar<1> ena<1> transmission_gate
-X$54 VDD VSS \$9 \$I50 ena_bar<0> ena<0> transmission_gate
-X$58 VDD VSS \$9 \$I54 ena_bar<1> ena<1> transmission_gate
-X$64 VDD VSS \$9 \$I55 ena_bar<0> ena<0> transmission_gate
+X$48 VDD VSS \$10 \$I49 ena_bar<1> ena<1> transmission_gate
+X$54 VDD VSS \$10 \$I50 ena_bar<0> ena<0> transmission_gate
+X$58 VDD VSS \$10 \$I54 ena_bar<1> ena<1> transmission_gate
+X$64 VDD VSS \$10 \$I55 ena_bar<0> ena<0> transmission_gate
 M$1 VSS ena_bar<1> \$I35 VSS nfet_03v3 L=0.28U W=0.42U AS=0.2646P AD=0.2646P
 + PS=2.1U PD=2.1U
 M$2 VSS ena_bar<0> \$I36 VSS nfet_03v3 L=0.28U W=0.42U AS=0.2646P AD=0.2646P
@@ -352,15 +352,15 @@ M$17 VSS ena_bar<1> \$I39 VSS nfet_03v3 L=0.28U W=0.42U AS=0.2646P AD=0.2646P
 + PS=2.1U PD=2.1U
 M$18 VSS ena_bar<1> \$I44 VSS nfet_03v3 L=0.28U W=0.42U AS=0.2646P AD=0.2646P
 + PS=2.1U PD=2.1U
-M$19 \$1 vin+ \$9 VSS nfet_03v3 L=0.5U W=34.2U AS=20.862P AD=20.862P PS=72.06U
+M$19 \$1 vin+ \$10 VSS nfet_03v3 L=0.5U W=34.2U AS=20.862P AD=20.862P PS=72.06U
 + PD=72.06U
-M$21 \$1 \$I41 \$9 VSS nfet_03v3 L=0.5U W=34.2U AS=20.862P AD=20.862P PS=72.06U
-+ PD=72.06U
+M$21 \$1 \$I41 \$10 VSS nfet_03v3 L=0.5U W=34.2U AS=20.862P AD=20.862P
++ PS=72.06U PD=72.06U
 M$25 \$1 vin\x2d VOUT VSS nfet_03v3 L=0.5U W=34.2U AS=20.862P AD=20.862P
 + PS=72.06U PD=72.06U
 M$27 \$1 \$I46 VOUT VSS nfet_03v3 L=0.5U W=34.2U AS=20.862P AD=20.862P
 + PS=72.06U PD=72.06U
-M$31 \$9 \$I39 \$1 VSS nfet_03v3 L=0.5U W=68.4U AS=29.754P AD=29.754P
+M$31 \$10 \$I39 \$1 VSS nfet_03v3 L=0.5U W=68.4U AS=29.754P AD=29.754P
 + PS=107.82U PD=107.82U
 M$37 VOUT \$I44 \$1 VSS nfet_03v3 L=0.5U W=68.4U AS=29.754P AD=29.754P
 + PS=107.82U PD=107.82U
@@ -374,13 +374,14 @@ M$46 VDD ena<1> \$I54 VDD pfet_03v3 L=0.28U W=0.42U AS=0.2822P AD=0.2822P
 + PS=2.18U PD=2.18U
 M$47 VOUT \$I49 VDD VDD pfet_03v3 L=0.5U W=200U AS=91P AD=91P PS=303.64U
 + PD=303.64U
-M$51 \$9 \$I54 VDD VDD pfet_03v3 L=0.5U W=200U AS=91P AD=91P PS=303.64U
+M$51 \$10 \$I54 VDD VDD pfet_03v3 L=0.5U W=200U AS=91P AD=91P PS=303.64U
 + PD=303.64U
-M$55 VDD \$9 VOUT VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U PD=202.6U
+M$55 VDD \$10 VOUT VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U PD=202.6U
 M$56 VDD \$I50 VOUT VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U
 + PD=202.6U
-M$59 VDD \$9 \$9 VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U PD=202.6U
-M$60 VDD \$I55 \$9 VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U PD=202.6U
+M$59 VDD \$10 \$10 VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U PD=202.6U
+M$60 VDD \$I55 \$10 VDD pfet_03v3 L=0.5U W=100U AS=65P AD=65P PS=202.6U
++ PD=202.6U
 .ENDS programmable_5tOTA
 
 .SUBCKT scan_chain CLK EN_0_5T EN_0_CS scan_in scan_out VDD VSS EN_1_CS
