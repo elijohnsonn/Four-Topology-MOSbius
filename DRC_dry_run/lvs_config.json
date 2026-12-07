@@ -1,5 +1,5 @@
 {
-	"STD_CELL_LIBRARY": "GF180MCU Pcells",
+	"STD_CELL_LIBRARY": ,
 	"INCLUDE_CONFIGS": [
 	],
 	"TOP_SOURCE": "DUT",
