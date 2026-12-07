@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 05/12/2026 17:22
+* Extracted by KLayout with GF180MCU LVS runset on : 07/12/2026 16:13
 
 .SUBCKT DUT VSS INP_TELESCOPIC INP_FOLDED OUT_TELESCOPIC VDD OUT_FOLDED INP_5T
 + INN_TELESCOPIC INN_FOLDED INN_5T PROG_ENA SCAN_IN CLK IBIAS IN_CS SCAN_OUT
@@ -6,7 +6,7 @@
 X$2 INP_TELESCOPIC VSS \$41 VDD io_secondary_5p0
 X$4 \$249 \$277 VSS VDD \$104 \$244 \$243 \$8 \$41 \$179
 + programmable_telescopic_cascode
-X$5 VDD VSS \$104 \$242 \$230 \$240 \$241 \$13 \$72 \$199
+X$5 VSS VDD \$104 \$242 \$230 \$240 \$241 \$13 \$72 \$199
 + programmable_folded_cascode
 X$7 \$329 \$191 VSS VDD \$190 \$114 \$187 \$327 \$188 \$104 programmable_5tOTA
 X$8 \$299 \$278 \$143 \$104 \$300 \$302 VDD VSS \$399 programmable_common_source
@@ -54,7 +54,7 @@ D$5 to_gate VDD diode_pd2nw_06v0 A=400P P=160U
 R$9 to_gate ASIG5V VSS 87.5 ppolyf_u L=10U W=40U
 .ENDS io_secondary_5p0
 
-.SUBCKT programmable_folded_cascode VDD VSS VG_BIAS EN1 \!EN1 \!EN0 EN0 OUT INP
+.SUBCKT programmable_folded_cascode VSS VDD VG_BIAS EN1 \!EN1 \!EN0 EN0 OUT INP
 + INN
 X$21 VDD VSS \$8 \$I262 \!EN1 EN1 transmission_gate
 X$22 VDD VSS \$8 \$I263 \!EN0 EN0 transmission_gate
