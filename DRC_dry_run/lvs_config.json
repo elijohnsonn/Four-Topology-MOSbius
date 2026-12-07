@@ -1,5 +1,5 @@
 {
-	"STD_CELL_LIBRARY": ,
+	"STD_CELL_LIBRARY": "",
 	"INCLUDE_CONFIGS": [
 	],
 	"TOP_SOURCE": "DUT",
