@@ -1,0 +1,5 @@
+** sch_path: /foss/designs/untitled.sch
+.subckt untitled
+
+XR1 net1 net2 rm2 r_width=0.6e-6 r_length=0.6e-6 m=1
+.ends
